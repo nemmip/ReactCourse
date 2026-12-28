@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 
@@ -8,13 +8,15 @@ import Homepage from "./pages/Homepage.tsx";
 import PageNotFound from "./pages/PageNotFound.tsx";
 import AppLayout from "./pages/AppLayout.tsx";
 import Login from "./pages/Login.tsx";
-import CityList, { type City } from "./components/CityList.tsx";
+import CityList, { type City as CityType } from "./components/CityList.tsx";
 import CountryList from "./components/CountryList.tsx";
+import City from "./components/City.tsx";
+import Form from "./components/Form.tsx";
 
 const URL = 'http://localhost:9000'
 
 const App = () => {
-    const [cities, setCities] = useState<City[]>([]);
+    const [cities, setCities] = useState<CityType[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -34,18 +36,19 @@ const App = () => {
         fetchCities();
     }, []);
 
-    return (
+return (
         <BrowserRouter>
             <Routes>
                 <Route index element={<Homepage />} />
                 <Route path="product" element={<Product />} />
                 <Route path="pricing" element={<Pricing />} />
-                <Route path="Login" element={<Login />} />
+                <Route path="login" element={<Login />} />
                 <Route path="app" element={<AppLayout />}>
-                    <Route index element={<CityList cities={cities} isLoading={isLoading}/>} />
+                    <Route index element={<Navigate replace to='cities'/>} />
                     <Route path="cities" element={<CityList cities={cities} isLoading={isLoading}/>} />
+                    <Route path="cities/:id" element={<City/>} />
                     <Route path="countries" element={<CountryList cities={cities} isLoading={isLoading}/>} />
-                    <Route path="form" element={<p>Form</p>} />
+                    <Route path="form" element={<Form />} />
                 </Route>
                 <Route path="*" element={<PageNotFound />} />
             </Routes>
