@@ -1,3 +1,4 @@
+import { useCities } from "../contexts/CitiesContext";
 import CityItem from "./CityItem";
 import styles from "./CityList.module.css"
 import Message from "./Message";
@@ -7,7 +8,7 @@ export interface City {
    cityName: string,
       country: string,
       emoji: string,
-      date: string,
+      date: string | Date,
       notes: string,
       position: {
         lat: number,
@@ -16,12 +17,9 @@ export interface City {
       id: number
 }
 
-type CityListProps = {
-    cities: City[];
-    isLoading: boolean;
-}
+function CityList() {
+    const { cities, isLoading } = useCities();
 
-function CityList({ cities, isLoading }: CityListProps) {
     if (isLoading) {
         return <Spinner/>;  
     }

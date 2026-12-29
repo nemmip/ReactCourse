@@ -37,28 +37,52 @@
       "id": 98443197
     },
     {
-      "cityName": "Faro",
-      "country": "Portugal",
-      "emoji": "🇵🇹",
-      "date": "2027-10-31T15:59:59.138Z",
-      "notes": "My favorite city so far!",
+      "cityName": "Bytom",
+      "country": "Poland",
+      "date": "2026-12-29T19:21:44.933Z",
+      "emoji": "🇵🇱",
+      "notes": "My favourite town <3",
       "position": {
-        "lat": 38.727881642324164,
-        "lng": -9.140900099907554
+        "lat": 50.341078329055215,
+        "lng": 18.93081665039063
       },
-      "id": 73930386
+      "id": 98443198
     },
     {
-      "cityName": "Barcelona",
-      "country": "Spain",
-      "emoji": "🇪🇸",
-      "date": "2027-07-15T08:22:53.976Z",
-      "notes": "",
+      "cityName": "Czestochowa",
+      "country": "Poland",
+      "date": "2026-12-29T19:24:17.820Z",
+      "emoji": "🇵🇱",
+      "notes": "City where I was born",
       "position": {
-        "lat": 40.46635901755316,
-        "lng": -3.7133789062500004
+        "lat": 50.81114153614715,
+        "lng": 19.138183593750004
       },
-      "id": 17806752
+      "id": 98443199
+    },
+    {
+      "cityName": "Myszkow",
+      "country": "Poland",
+      "date": "2026-12-29T19:27:48.060Z",
+      "emoji": "🇵🇱",
+      "notes": "City where I was raised",
+      "position": {
+        "lat": 50.56971898281635,
+        "lng": 19.324264526367188
+      },
+      "id": 98443200
+    },
+    {
+      "cityName": "Gliwice",
+      "country": "Poland",
+      "date": "2026-12-29T19:29:20.941Z",
+      "emoji": "🇵🇱",
+      "notes": "First city where I moved",
+      "position": {
+        "lat": 50.290655351123256,
+        "lng": 18.67332458496094
+      },
+      "id": 98443201
     }
   ]
 }

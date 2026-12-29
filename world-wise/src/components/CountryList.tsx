@@ -1,22 +1,17 @@
-import type { City } from "./CityList";
+import { useCities } from "../contexts/CitiesContext";
 import CountryItem from "./CountryItem";
 import styles from "./CountryList.module.css"
 import Message from "./Message";
 import Spinner from "./Spinner";
-
-
-
-type CityListProps = {
-    cities: City[];
-    isLoading: boolean;
-}
 
 interface Country {
     country: string;
     emoji: string;
 }
 
-function CountryList({ cities, isLoading }: CityListProps) {
+function CountryList() {
+    const { cities, isLoading } = useCities();
+
     if (isLoading) {
         return <Spinner/>;  
     }
