@@ -1,27 +1,19 @@
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/FakeAuthContext";
 import styles from "./User.module.css"
 
-interface IUser {
-    name: string;
-    email: string;
-    password: string;
-    avatar: string;
-}
-
-const FAKE_USER: IUser = {
-    name: "Jack",
-    email: "jack@example.com",
-    password: "qwerty",
-    avatar: "https://i.pravatar.cc/100?u=zz",
-}
-
 const User = () => {
-    const user = FAKE_USER;
-    function handleClick() {}
+    const navigate = useNavigate();
+    const {user, logout} = useAuth();
+    function handleClick() {
+        logout();
+        navigate("/");
+    }
     return (
         <div className={styles.user}>
-            <img src={user.avatar} alt={user.name} />
-            <span>Welcome, {user.name}</span>
-            <button onClick={handleClick}></button>
+            <img src={user?.avatar} alt={user?.name} />
+            <span>Welcome, {user?.name}</span>
+            <button onClick={handleClick}>Logout</button>
         </div>
     );
 };

@@ -1,13 +1,11 @@
-import {type ActionDispatch, useEffect} from "react";
-import {ActionType, type IAction, type IActionWithPayload} from "../interfaces/IAction.ts";
+import {useEffect} from "react";
+import {ActionType} from "../interfaces/IAction.ts";
+import { useQuiz } from "../contexts/QuizContext.tsx";
 
-function Timer({dispatch, secondsRemaining}:
-               {
-                   dispatch: ActionDispatch<[action: IAction | IActionWithPayload]>,
-                   secondsRemaining: number
-               }) {
-    const mins = Math.floor(secondsRemaining / 60);
-    const seconds = secondsRemaining % 60;
+function Timer() {
+    const {dispatch, secondsRemaining} = useQuiz()
+    const mins = Math.floor(secondsRemaining! / 60);
+    const seconds = secondsRemaining! % 60;
     useEffect(function () {
         const id = setInterval(function () {
             dispatch({type: ActionType.TICK})

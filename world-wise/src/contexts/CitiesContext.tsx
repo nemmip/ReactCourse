@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useReducer, useState } from "react";
 import type { City } from "../components/CityList";
 
 const URL = 'http://localhost:9000'
@@ -10,49 +10,70 @@ interface CitiesContextType {
     getCity: (id: string) => Promise<void>;
     createCity: (cityData: Omit<City, 'id'>) => Promise<void>;
     deleteCity: (id: number) => Promise<void>;
+    error: string;
 }
+
+const initialState: Omit<CitiesContextType, 'getCity' | 'createCity' | 'deleteCity'> = {
+    cities: [],
+    isLoading: false,
+    currentCity: {},
+    error: ""
+};
+
+const reducer = (state: Omit<CitiesContextType, 'getCity' | 'createCity' | 'deleteCity'>, action: { type: string; payload?: any }) => {
+    switch (action.type) {
+        case 'loading':
+            return { ...state, isLoading: true };
+        case 'cities/loaded':
+            return { ...state, cities: action.payload, isLoading: false };
+        case 'cities/created':
+            return { ...state, cities: [...state.cities, action.payload], isLoading: false };
+        case 'cities/deleted':
+            return { ...state, cities: state.cities.filter((city) => city.id !== action.payload), isLoading: false };
+        case 'city/loaded':
+            return { ...state, currentCity: action.payload, isLoading: false };
+        case 'rejected':
+            return { ...state, error: action.payload, isLoading: false };
+        default:
+            throw new Error(`Unhandled action type: ${action.type}`);
+    }
+}
+
 const CitiesContext = createContext<CitiesContextType | undefined>(undefined);
 
 const CitiesProvider = ({ children }: { children: React.ReactNode }) => {
-    const [cities, setCities] = useState<City[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [currentCity, setCurrentCity] = useState<City | {}>({});
+    const [{ cities, isLoading, currentCity, error }, dispatch] = useReducer(reducer, initialState);
 
     useEffect(() => {
         async function fetchCities() {
+            dispatch({ type: 'loading' });
             try {
-                setIsLoading(true);
                 const res = await fetch(`${URL}/cities`);
                 const data = await res.json();
-                setCities(data);
+                dispatch({ type: 'cities/loaded', payload: data });
             }
             catch {
-                alert("There was an error loading data...");
-            } finally {
-                setIsLoading(false);
+                dispatch({ type: 'rejected', payload: "There was an error loading cities data..." });
             }
         }
-
         fetchCities();
     }, []);
 
     async function getCity(id: string) {
+        dispatch({ type: 'loading' });
         try {
-            setIsLoading(true);
             const res = await fetch(`${URL}/cities/${id}`);
             const data = await res.json();
-            setCurrentCity(data || {});
+            dispatch({ type: 'city/loaded', payload: data });
         }
         catch {
-            alert("There was an error loading data...");
-        } finally {
-            setIsLoading(false);
+            dispatch({ type: 'rejected', payload: "There was an error loading city data..." });
         }
     }
 
     async function createCity(cityData: Omit<City, 'id'>) {
         try {
-            setIsLoading(true);
+           dispatch({ type: 'loading' });
             const res = await fetch(`${URL}/cities`, {
                 method: 'POST',
                 headers: {
@@ -61,31 +82,27 @@ const CitiesProvider = ({ children }: { children: React.ReactNode }) => {
                 body: JSON.stringify(cityData)
             });
             const data = await res.json();
-            setCities((prevCities) => [...prevCities, data]);
+           dispatch({ type: 'cities/created', payload: data });
         }
         catch {
-            alert("There was an error while creating city...");
-        } finally {
-            setIsLoading(false);
-        }
+            dispatch({ type: 'rejected', payload: "There was an error while creating city..." });
+        } 
     }
 
     async function deleteCity(id: number) {
         try {
-            setIsLoading(true);
+            dispatch({ type: 'loading' });
             await fetch(`${URL}/cities/${id}`, {
                 method: 'DELETE'
             });
-            setCities((prevCities) => prevCities.filter((city) => city.id !== id));
+            dispatch({ type: 'cities/deleted', payload: id });
         }
         catch {
-            alert("There was an error while deleting city...");
-        } finally {
-            setIsLoading(false);
-        }
+            dispatch({ type: 'rejected', payload: "There was an error while deleting city..." });
+        } 
     }
 
-    return <CitiesContext.Provider value={{ cities, isLoading, currentCity, getCity, createCity, deleteCity }}>{children}</CitiesContext.Provider>
+    return <CitiesContext.Provider value={{ cities, isLoading, currentCity, error, getCity, createCity, deleteCity }}>{children}</CitiesContext.Provider>
 }
 
 const useCities = () => {

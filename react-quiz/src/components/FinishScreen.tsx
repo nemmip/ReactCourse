@@ -1,12 +1,9 @@
-import type {ActionDispatch} from "react";
-import {ActionType, type IAction, type IActionWithPayload} from "../interfaces/IAction.ts";
+import {ActionType} from "../interfaces/IAction.ts";
+import { useQuiz } from "../contexts/QuizContext.tsx";
+import { Status } from "../interfaces/Status.ts";
 
-function FinishScreen({points, maxPossiblePoints, highscore, dispatch} :{
-    points: number,
-    maxPossiblePoints: number,
-    highscore: number,
-    dispatch: ActionDispatch<[action: IAction | IActionWithPayload]>
-}) {
+function FinishScreen() {
+    const {status, points, maxPossiblePoints, highscore, dispatch} = useQuiz()
     const percentage = (points/maxPossiblePoints) * 100;
     let emoji;
     if (percentage === 100) emoji = '🏅'
@@ -14,7 +11,7 @@ function FinishScreen({points, maxPossiblePoints, highscore, dispatch} :{
     if (percentage >= 50 && percentage < 80) emoji = '😸'
     if (percentage >= 0 && percentage < 50) emoji = '🤔'
     if (percentage === 0) emoji = '🤦'
-    return (
+    return status === Status.FINISHED && (
         <>
             <p className="result">
                 <span>{emoji}</span>

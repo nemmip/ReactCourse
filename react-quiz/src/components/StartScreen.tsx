@@ -1,9 +1,14 @@
-function StartScreen({numQuestions, dispatch}: {numQuestions: number, dispatch: ()=>void}) {
-    return (
+import { useQuiz } from "../contexts/QuizContext";
+import { ActionType } from "../interfaces/IAction";
+import { Status } from "../interfaces/Status";
+
+function StartScreen () {
+    const {status, numQuestions, dispatch} = useQuiz()
+    return status === Status.READY && (
         <div className='start'>
             <h2>Welcome to The React Quiz!</h2>
             <h3>{numQuestions} questions to test your React mastery</h3>
-            <button className="btn btn-ui" onClick={dispatch}>Let's start</button>
+            <button className="btn btn-ui" onClick={() => dispatch({type: ActionType.START})}>Let's start</button>
         </div>
     );
 }

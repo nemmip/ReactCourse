@@ -1,12 +1,9 @@
-import type {IQuestion} from "../interfaces/IQuestion.ts";
-import type {ActionDispatch} from "react";
-import {ActionPayloadType, type IAction, type IActionWithPayload} from "../interfaces/IAction.ts";
+import {ActionPayloadType} from "../interfaces/IAction.ts";
+import { useQuiz } from "../contexts/QuizContext.tsx";
 
-function Options({question, answer, dispatch}: {
-    question: IQuestion,
-    answer: number | null,
-    dispatch: ActionDispatch<[action: IAction | IActionWithPayload]>
-}) {
+function Options() {
+    const {questions, index, answer, dispatch} = useQuiz()
+    const question = questions[index]
     const hasAnswered = answer !== null;
     return (
         <div className='options'>
